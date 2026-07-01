@@ -1,0 +1,18 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno (nunca subir el .env real)
+.env
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
