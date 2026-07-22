@@ -5,6 +5,8 @@ import cors from "cors";
 
 import connectDB from "./src/db.js";
 import errorHandler from "./src/middlewares/errorHandler.js";
+import productsRoutes from "./src/routes/products.routes.js";
+import categoriesRoutes from "./src/routes/categories.routes.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -19,6 +21,10 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.json({ status: "ok", service: "OpenShop API" });
 });
+
+// Rutas de la API.
+app.use("/products", productsRoutes);
+app.use("/categories", categoriesRoutes);
 
 // Manejo de errores (debe ir al final, tras las rutas).
 app.use(errorHandler);
