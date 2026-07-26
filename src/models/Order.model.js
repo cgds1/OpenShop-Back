@@ -1,9 +1,6 @@
 import mongoose from "mongoose";
 
-// Un ítem de la orden: el producto comprado, con su cantidad y el precio al que se vendió.
-// Se guarda el nombre y el precio como "foto" del momento de la compra: si el producto
-// cambia de precio después, la orden histórica no se altera.
-const orderItemSchema = new mongoose.Schema(
+const OrderItemSchema = new mongoose.Schema(
   {
     producto_id: {
       type: mongoose.Schema.Types.ObjectId,
@@ -17,13 +14,7 @@ const orderItemSchema = new mongoose.Schema(
   { _id: false }
 );
 
-// Orden / pedido. El ETL genera una fila de FACT_VENTAS por cada elemento de items[],
-// por eso este schema NO se modifica después de esta fase.
-//
-// Nota: el diagrama E-R de @Ppitaghage modelaba la orden con un solo `ID_Producto`.
-// Se corrige a `items[]` porque una orden puede llevar varios productos, y porque el
-// warehouse necesita el detalle por producto para poder analizar las ventas.
-const orderSchema = new mongoose.Schema(
+const OrderSchema = new mongoose.Schema(
   {
     usuario_id: {
       type: mongoose.Schema.Types.ObjectId,
@@ -31,7 +22,7 @@ const orderSchema = new mongoose.Schema(
       required: true,
     },
     items: {
-      type: [orderItemSchema],
+      type: [OrderItemSchema],
       required: true,
       validate: {
         validator: (items) => items.length > 0,
@@ -45,7 +36,7 @@ const orderSchema = new mongoose.Schema(
       default: "pendiente",
     },
   },
-  { timestamps: true }
+  { timestamps: true, versionKey: false }
 );
 
-export default mongoose.model("Order", orderSchema, "orders");
+export default mongoose.model("Order", OrderSchema, "orders");
