@@ -7,6 +7,8 @@ import connectDB from "./src/db.js";
 import errorHandler from "./src/middlewares/errorHandler.js";
 import productsRoutes from "./src/routes/products.routes.js";
 import categoriesRoutes from "./src/routes/categories.routes.js";
+import ordersRoutes from "./src/routes/orders.routes.js";
+import usersRoutes from "./src/routes/users.routes.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -25,6 +27,8 @@ app.get("/", (req, res) => {
 // Rutas de la API.
 app.use("/products", productsRoutes);
 app.use("/categories", categoriesRoutes);
+app.use("/orders", ordersRoutes);
+app.use("/users", usersRoutes);
 
 // Manejo de errores (debe ir al final, tras las rutas).
 app.use(errorHandler);
