@@ -1,0 +1,11 @@
+# Dependencias del ETL (warehouse/etl.py)
+#
+#   python -m venv warehouse/.venv
+#   warehouse/.venv/Scripts/pip install -r warehouse/requirements.txt   # Linux/mac: bin/pip
+#
+# Se usan rangos mínimos en vez de versiones fijas: con Python 3.13+ las versiones
+# antiguas de psycopg2-binary no tienen wheel precompilado y la instalación falla.
+
+pymongo>=4.7
+psycopg2-binary>=2.9.10
+python-dotenv>=1.0
